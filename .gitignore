@@ -1,0 +1,21 @@
+# Virtual environments
+venv/
+.venv/
+
+# PyCharm configuration
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Sensitive files
+.env
+.streamlit/secrets.toml
+
+# System files
+.DS_Store
+Thumbs.db

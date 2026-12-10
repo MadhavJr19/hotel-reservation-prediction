@@ -1,0 +1,8 @@
+{
+  "Accuracy": "0.8916",
+  "Precision (Canceled)": "0.8260",
+  "Recall (Canceled)": "0.8477",
+  "F1-Score (Canceled)": "0.8367",
+  "ROC-AUC": "0.9530",
+  "Decision Threshold": 0.4
+}
