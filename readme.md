@@ -1,4 +1,4 @@
-# Hotel Cancellation Intelligence
+# Hotel Reservation Cancellation Prediction
 
 A Streamlit web application that predicts whether a hotel reservation is likely to be canceled using a trained XGBoost machine learning model.
 
