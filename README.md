@@ -1,29 +1,146 @@
+
 # Hotel Reservation Cancellation Prediction
 
-A Streamlit web application that predicts whether a hotel reservation is likely to be canceled using a trained XGBoost machine learning model.
+A machine learning-based application that predicts hotel booking
+cancellations and provides actionable insights to support customer
+retention and revenue protection.
 
-## What It Does
-* **Single Booking Prediction:** Enter 17 booking details (stay length, lead time, price, meal plan, room type, market segment, etc.) to get a cancellation probability and predicted outcome.
-* **Actionable Insights:** Displays the main factors driving the booking's risk score and gives tailored recommendations based on the risk level (Revenue Protection, Retention Levers, or Upsell Opportunities).
-* **Batch CSV Prediction:** Upload a CSV of multiple bookings to score them all at once, view revenue-at-risk summaries, and download the results.
+The project combines supervised machine learning, model comparison,
+hyperparameter tuning, decision threshold optimization, and an
+interactive Streamlit application.
 
-## Model Details
-* **Pipeline:** scikit-learn `Pipeline` combining a fitted preprocessor (`OneHotEncoder` + numeric features) with an XGBoost classifier.
-* **Decision Threshold:** `0.40` (bookings with cancellation probability $\ge 40\%$ are flagged as *Canceled*).
+## Features
 
-## Project Files
-* `app.py` — Main Streamlit application
-* `preprocessor.pkl` — Fitted preprocessing pipeline
-* `xgb_model.json` — Trained XGBoost model
-* `threshold.pkl` — Saved decision threshold (`0.40`)
-* `metrics.json` — Model evaluation metrics (optional)
+- **Single Booking Prediction:** Predict cancellation probability
+  using 17 booking-related features.
+- **Risk Assessment:** Identify bookings with a high cancellation risk.
+- **Actionable Insights:** Display key risk factors and recommendations
+  based on booking risk.
+- **Batch Prediction:** Upload a CSV file to evaluate multiple bookings.
+- **Revenue Analysis:** Estimate revenue at risk from potential
+  cancellations.
+- **Downloadable Results:** Export batch prediction results.
 
-## How to Run
-1. Install the required packages:
-   ```bash
-   pip install streamlit pandas numpy scikit-learn xgboost plotly
-   ```
-2. Start the app:
-   ```bash
-   streamlit run app.py
-   ```
+## Technology Stack
+
+- Python
+- NumPy and Pandas
+- Scikit-learn
+- XGBoost
+- Streamlit
+- Plotly
+
+## Machine Learning Workflow
+
+1. Data exploration and preprocessing
+2. Categorical feature encoding using OneHotEncoder
+3. Model training and comparison
+4. Stratified cross-validation
+5. Hyperparameter tuning
+6. Decision threshold optimization
+7. Streamlit application development
+
+Multiple classification models were evaluated, including Random Forest
+and XGBoost. XGBoost was selected as the final model.
+
+## Model Performance
+
+**Final Model:** XGBoost Classifier
+
+| Metric | Score |
+|---|---:|
+| Accuracy | 89.16% |
+| Precision (Canceled) | 82.60% |
+| Recall (Canceled) | 84.77% |
+| F1-Score (Canceled) | 0.8367 |
+| ROC-AUC | 0.9530 |
+| Decision Threshold | 0.40 |
+
+## Decision Threshold Optimization
+
+The classification threshold was adjusted to 0.40 to improve the
+identification of potential booking cancellations.
+
+Bookings with a predicted cancellation probability of 40% or higher
+are classified as likely to be canceled.
+
+The objective is to balance precision and recall while identifying
+more at-risk bookings, allowing hotels to take proactive measures.
+
+## Project Structure
+
+```text
+hotel-reservation-prediction/
+├── data/
+├── notebooks/
+├── app.py
+├── preprocessor.pkl
+├── xgb_model.json
+├── threshold.pkl
+├── metrics.json
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+The training notebook contains the model development, evaluation,
+comparison, and optimization experiments.
+
+
+## Application Preview
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Single Booking Prediction
+
+![Prediction](screenshots/predict.png)
+![Results](screenshots/results.png)
+
+### Batch Prediction and Revenue Analysis
+
+![Batch Prediction](screenshots/batch_predict.png)
+![Risk](screenshots/risk_analysis.png)
+
+## Installation and Usage
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/MadhavJr19/hotel-reservation-prediction.git
+cd hotel-reservation-prediction
+```
+
+### 2. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Run the Streamlit application
+
+```bash
+streamlit run app.py
+```
+
+## Business Use Cases
+
+- Identify bookings with a high probability of cancellation.
+- Support targeted customer retention strategies.
+- Estimate potential revenue loss.
+- Assist hotel managers with booking and revenue planning.
+
+## Future Improvements
+
+- Incorporate additional booking and customer behavior features.
+- Monitor model performance on new booking data.
+- Improve prediction explainability.
+- Deploy the application as an accessible web service.
+
+## Author
+
+**Madhav J**
+
+- [GitHub](https://github.com/MadhavJr19)
+- [LinkedIn](https://linkedin.com/in/madhav-jr)
